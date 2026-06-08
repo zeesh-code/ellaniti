@@ -101,7 +101,11 @@
     height: 200px;
     background: linear-gradient(to top, var(--dark-900), transparent);
   }
-  .hero-content { position: relative; z-index: 1; max-width: 720px; }
+  .hero .container {
+    width: 100%;
+    display: flex; align-items: center; justify-content: space-between; gap: 64px;
+  }
+  .hero-content { position: relative; z-index: 1; max-width: 560px; flex-shrink: 0; }
   .hero-label {
     font-size: 13px; font-weight: 600; letter-spacing: 2px;
     text-transform: uppercase; color: var(--red);
@@ -128,14 +132,25 @@
   .hero-cta svg { width: 18px; height: 18px; }
 
   .hero-proof {
-    display: flex; gap: 48px; margin-top: 64px;
-    padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.08);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+    position: relative; z-index: 1;
+  }
+  .hero-stat {
+    padding: 28px 24px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    transition: all 0.3s;
+  }
+  .hero-stat:hover {
+    background: rgba(255,255,255,0.07);
+    border-color: rgba(192,57,43,0.3);
   }
   .hero-stat .num {
     font-size: 28px; font-weight: 700; color: var(--white);
   }
   .hero-stat .label {
-    font-size: 13px; color: var(--mid); margin-top: 2px;
+    font-size: 13px; color: var(--mid); margin-top: 4px;
   }
 
   /* ══ SECTION BASE ══════════════════════════════════════════════════ */
@@ -442,17 +457,19 @@
   /* ══ RESPONSIVE ════════════════════════════════════════════════════ */
   @media (max-width: 900px) {
     .hero h1 { font-size: 38px; }
+    .hero .container { flex-direction: column; gap: 40px; }
+    .hero-content { max-width: 100%; }
+    .hero-proof { gap: 16px; }
     .services-grid, .why-grid { grid-template-columns: 1fr 1fr; }
     .sectors-grid { grid-template-columns: 1fr 1fr; }
     .cases-grid { grid-template-columns: 1fr; }
     .about-layout { grid-template-columns: 1fr; }
     .footer-top { grid-template-columns: 1fr 1fr; }
-    .hero-proof { gap: 32px; }
   }
   @media (max-width: 600px) {
     .hero h1 { font-size: 30px; letter-spacing: -1px; }
+    .hero-proof { grid-template-columns: 1fr; }
     .services-grid, .why-grid, .sectors-grid { grid-template-columns: 1fr; }
-    .hero-proof { flex-direction: column; gap: 16px; }
     .nav-links a:not(.nav-cta) { display: none; }
     .section-title { font-size: 30px; }
     .footer-top { grid-template-columns: 1fr; }
@@ -488,23 +505,23 @@
         Discuss Your Challenge
         <svg viewBox="0 0 20 20" fill="none"><path d="M4 10h12M12 6l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
-      <div class="hero-proof">
-        <div class="hero-stat">
-          <div class="num">5+</div>
-          <div class="label">Active sectors</div>
-        </div>
-        <div class="hero-stat">
-          <div class="num">EU</div>
-          <div class="label">Horizon Europe funded</div>
-        </div>
-        <div class="hero-stat">
-          <div class="num">PhD</div>
-          <div class="label">Engineering team</div>
-        </div>
-        <div class="hero-stat">
-          <div class="num">UK</div>
-          <div class="label">Patented technology</div>
-        </div>
+    </div>
+    <div class="hero-proof">
+      <div class="hero-stat">
+        <div class="num">5+</div>
+        <div class="label">Active sectors</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">EU</div>
+        <div class="label">Horizon Europe funded</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">PhD</div>
+        <div class="label">Engineering team</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">UK</div>
+        <div class="label">Patented technology</div>
       </div>
     </div>
   </div>
